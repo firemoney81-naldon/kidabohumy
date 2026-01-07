@@ -1,23 +1,547 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+  <!-- Schema.org InsuranceAgency 마크업(JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "InsuranceAgency",
+      "name": "시험관 쌍둥이 태아보험 가이드센터",
+      "image": "https://도메인/logo-insurance.png",
+      "url": "https://도메인/testtube-twin-insurance",
+      "telephone": "1661-1234",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "서울특별시 강남구 테헤란로 123",
+        "addressLocality": "서울시",
+        "addressRegion": "서울",
+        "postalCode": "06130",
+        "addressCountry": "KR"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "대한민국 전역"
+      },
+      "priceRange": "₩₩₩",
+      "description": "시험관 시술 쌍둥이 태아보험 전문 비교 분석 및 맞춤 설계 서비스 제공"
+    }
+  </script>
+
+  <!-- Google Fonts for professional look -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 기본 디자인 템플릿 - 부드러운 색감 및 가독성 개선 */
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f4f8;
+      /* 부드러운 배경색 */
+      color: #333;
+      line-height: 1.8;
+      /* 줄 간격 확대 */
+    }
+
+    /* 컨테이너 및 섹션 스타일 */
+    header,
+    section,
+    footer {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      /* 부드러운 그림자 */
+    }
+
+    /* 제목 스타일 */
+    h1 {
+      font-size: 2.8rem;
+      color: #0b3d91;
+      margin-bottom: 10px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: #0b3d91;
+      margin: 30px 0 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #a3c4ff;
+      /* 제목 하단 라인 */
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      color: #2c5ba3;
+      margin: 20px 0 10px 0;
+      border-left: 5px solid #a3c4ff;
+      /* 좌측 포인트 라인 */
+      padding-left: 10px;
+      font-weight: 600;
+    }
+
+    /* 본문 텍스트 스타일 */
+    p,
+    li,
+    td,
+    th {
+      font-size: 1.1rem;
+      /* 폰트 크기 증가 */
+    }
+
+    ul,
+    ol {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* 강조 텍스트 */
+    strong {
+      color: #c0392b;
+      font-weight: 700;
+    }
+
+    /* 표 스타일 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+    }
+
+    th,
+    td {
+      border: 1px solid #e0e6ec;
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #0b3d91;
+      /* 다크 블루 */
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    td {
+      background: #f8faff;
+    }
+
+    /* 링크 스타일 */
+    a {
+      color: #4285f4;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #0b3d91;
+    }
+
+    /* CTA 버튼 스타일 */
+    .btn-cta {
+      display: inline-block;
+      padding: 16px 35px;
+      background: #4285f4;
+      /* 메인 CTA 색상 */
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: 30px;
+      box-shadow: 0 6px 10px rgba(66, 133, 244, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      width: calc(100% - 70px);
+      /* 반응형 대응을 위한 너비 조정 */
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    .btn-cta:hover {
+      background: #3367d6;
+      transform: translateY(-2px);
+    }
+
+    /* 네비게이션 스타일 */
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+      text-align: center;
+      background: #e9efff;
+      /* 연한 배경 */
+      border-radius: 8px;
+      margin: 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav li {
+      margin: 10px 15px;
+    }
+
+    nav a {
+      font-weight: 600;
+      color: #0b3d91;
+      padding: 5px 0;
+    }
+
+    /* 입력 폼 스타일 */
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: #fdfdfd;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #0b3d91;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    /* 인용구 스타일 */
+    blockquote {
+      background-color: #f0f8ff;
+      border-left: 5px solid #a3c4ff;
+      padding: 15px;
+      margin: 20px 0;
+      font-style: italic;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* 앵커 (스크롤 이동) */
+    .anchor {
+      display: block;
+      position: relative;
+      top: -100px;
+      visibility: hidden;
+    }
+
+    /* 반응형 디자인 */
+    @media(max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      header,
+      section,
+      footer {
+        margin: 10px auto;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      h3 {
+        font-size: 1.4rem;
+      }
+
+      .btn-cta {
+        width: 100%;
+        max-width: none;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+
+      nav li {
+        margin: 5px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>시험관 쌍둥이 태아보험: 2026년 가입 시기, 비용, 보장 내용 완벽 가이드</h1>
+    <p>시험관(IVF) 시술을 통해 임신한 쌍둥이(다태아)를 위한 태아보험은 일반 태아보험과 다릅니다. 고위험 산모 및 다태아에게 최적화된 보험 상품을 꼼꼼히 비교하고 현명하게 선택하세요.</p>
+    <div style="text-align:center;">
+      <a class="btn-cta" href="#contact">지금 쌍둥이 태아보험 맞춤 견적 받기</a>
+    </div>
+  </header>
+
+  <nav aria-label="페이지 내 이동">
+    <ul>
+      <li><a href="#necessity">시험관 쌍둥이 태아보험의 필요성</a></li>
+      <li><a href="#timing">가입 시기 및 절차</a></li>
+      <li><a href="#coverage">필수 보장 내용 및 특약</a></li>
+      <li><a href="#cost">보험료 비용 분석 (갱신형 vs 비갱신형)</a></li>
+      <li><a href="#checklist">현명한 가입 체크리스트</a></li>
+      <li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+      <li><a href="#contact">1:1 맞춤 상담 신청</a></li>
+    </ul>
+  </nav>
+
+  <section id="necessity">
+    <span id="necessity-anchor" class="anchor"></span>
+    <h2>시험관 쌍둥이 태아보험, 왜 필수인가요?</h2>
+    <p>최근 난임 시술 증가로 시험관 임신이 늘고 있으며, 특히 <strong>쌍둥이(다태아) 출산율</strong>이 과거보다 높아지고 있습니다. 시험관 아기 시술(IVF)을 통한 쌍둥이 임신은 자연임신에 비해 <strong>고위험 임신</strong>으로 분류되는 경우가 많습니다. 이는 산모와 태아 모두에게 더 많은 위험을 내포하고 있기 때문입니다.</p>
+
+    <h3>1. 쌍둥이 임신의 고위험성</h3>
+    <p>시험관 쌍둥이 임신은 일반적인 단태아 임신에 비해 여러 가지 의학적 위험이 증가합니다. 주요 위험 요소는 다음과 같습니다:</p>
+    <ul>
+      <li><strong>조산 및 저체중아 출산 위험:</strong> 쌍둥이 임신은 만삭(37주) 이전에 출산할 확률이 단태아 임신보다 훨씬 높습니다. 조산으로 태어난 아이는 <strong>저체중아</strong>로 분류되며, <strong>신생아 집중치료실(NICU) 또는 인큐베이터 입원</strong>이 필요할 가능성이 높습니다.</li>
+      <li><strong>선천성 질환 및 기형 위험:</strong> 다태아는 선천성 질환이나 기형이 발생할 확률이 단태아보다 높으며, 특히 시험관 시술 과정에서 특정 질환의 발생률이 높아질 수 있다는 연구 결과도 존재합니다.</li>
+      <li><strong>산모 합병증 위험:</strong> 임신중독증(자간전증), 임신성 당뇨, 조기 양막 파수 등의 산모 합병증 발생률도 높습니다.</li>
+    </ul>
+
+    <h3>2. 고위험군 가입의 어려움</h3>
+    <p>이러한 고위험성 때문에 보험사 입장에서는 시험관 쌍둥이 임신을 <strong>손해율이 높은 그룹</strong>으로 간주합니다. 이로 인해 일반 태아보험 가입이 거절되거나, 특정 특약(담보)의 보장 금액이 축소되거나, 아예 가입이 제한되는 경우가 발생합니다. 따라서 시험관 시술을 진행한 예비 부모님들은 일반적인 태아보험과는 다른, 전문적인 설계가 필요합니다.</p>
+    <blockquote>
+      <strong><span style="color:#c0392b;">전문가의 조언:</span></strong> 시험관 쌍둥이 태아보험은 단순한 어린이보험이 아닌, 고위험군 출산에 대비한 <strong>특수 보장 설계</strong>가 핵심입니다. 특히 NICU 입원비, 선천성 질환 진단금 등 고액 치료비가 발생하는 항목에 대한 보장 금액을 꼼꼼히 확인해야 합니다.
+    </blockquote>
+    <p>이러한 이유로 시험관 쌍둥이 태아보험은 단순한 선택이 아닌, 예상치 못한 상황에 대비하기 위한 필수적인 <strong>경제적 안전망</strong>으로 여겨지고 있습니다.</p>
+  </section>
+
+  <section id="timing">
+    <span id="timing-anchor" class="anchor"></span>
+    <h2>가입 시기: 시험관 쌍둥이는 언제, 어떻게 가입해야 할까요?</h2>
+    <p>태아보험 가입 시기는 아이의 건강 상태에 따라 가입 여부가 달라질 수 있는 중요한 요소입니다. 특히 시험관 쌍둥이의 경우 일반 임신과는 다른 <strong>특별 심사 절차</strong>가 적용되므로 가입 시기를 놓치지 않도록 주의해야 합니다.</p>
+
+    <h3>1. 일반적인 태아보험 가입 시기 vs 쌍둥이 가입 시기</h3>
+    <p>단태아(하나) 임신의 경우, 보통 임신 12주차 이전인 <strong>임신 초기에 가입</strong>하는 것이 일반적입니다. 이는 1차 기형아 검사(임신 12주경)에서 이상 소견이 나올 경우 가입이 제한될 수 있기 때문입니다.</p>
+    <p>하지만 <strong>시험관 쌍둥이(다태아)</strong>의 경우, 대부분의 보험사에서는 <strong>임신 16주~22주 이내</strong>에 가입을 권장하거나 필수적으로 요구합니다. 이는 보험사에서 다태아의 위험률을 평가하기 위해 <strong>임신 20주 전후에 진행되는 2차 정밀 초음파 및 기형아 검사 결과지</strong> 제출을 요구하기 때문입니다.</p>
+    <p><strong><span style="color:#c0392b;">주의사항:</span></strong> 일부 보험사는 16주 이전에 가입을 허용하기도 하나, 대부분의 핵심 담보(인큐베이터 특약, 선천성 질환 특약 등)는 16주 이후에 가입이 가능하며, <strong>22주 이후에는 가입이 어려울 수 있습니다.</strong></p>
+
+    <h3>2. 가입 심사 절차 및 필요 서류 (고지 의무)</h3>
+    <p>시험관 쌍둥이 태아보험은 일반 태아보험보다 심사 절차가 까다롭습니다. 보험 가입을 위해서는 다음과 같은 서류 제출과 고지 의무 이행이 필수입니다:</p>
+    <ol>
+      <li><strong>정밀 초음파 검사 결과지:</strong> 태아의 성장 상태 및 기형 여부를 확인하기 위한 필수 서류입니다. (주로 16주~20주경 검사 결과)</li>
+      <li><strong>산모의 진료 기록지 및 소견서:</strong> 난임 시술 과정, 산모의 건강 상태(임신중독증, 고혈압 등 병력), 약물 복용 이력 등을 상세히 고지해야 합니다.</li>
+      <li><strong>베니싱 트윈(Vanishing Twin) 확인:</strong> 초기 쌍둥이 임신이었으나 한 태아가 소실된 경우, 병원에서 '베니싱 트윈' 진단을 받은 날로부터 일정 기간(보통 4주)이 지난 후 심사를 진행할 수 있습니다.</li>
+    </ol>
+    <p>전문 설계사를 통해 <strong>가입 심사 노하우</strong>를 활용하여 신속하게 진행하는 것이 중요하며, 서류 준비가 미흡하면 가입이 거절될 가능성이 높습니다.</p>
+
+    <h3>3. 2026년 가입 트렌드: '보험료 비교'와 '비갱신형 추천'</h3>
+    <p>2026년 현재 태아보험 시장의 트렌드는 <strong>다태아도 단태아와 유사한 보장</strong>을 받을 수 있는 플랜을 찾는 것입니다. 보험사별로 보장 금액(가입 금액)과 특약 제한이 다를 수 있기 때문에 <strong>보험료 비교 사이트</strong>를 활용하여 여러 회사를 비교해보는 것이 현명한 선택입니다.</p>
+    <a href="https://namu.wiki/w/%ED%83%9C%EC%95%84%EB%B3%B4%ED%97%98" target="_blank">태아보험 관련 나무위키 정보 확인 (외부 링크)</a>
+  </section>
+
+  <section id="coverage">
+    <span id="coverage-anchor" class="anchor"></span>
+    <h2>필수 보장 내용: 시험관 쌍둥이 태아보험 핵심 특약</h2>
+    <p>일반 태아보험의 기본 보장(선천성 질환, 출산 위험)에 더하여, 쌍둥이 임신은 반드시 <strong>추가 보장</strong>이 필요합니다. 시험관 쌍둥이 태아보험 가입 시 절대 놓치지 말아야 할 필수 특약들을 정리했습니다.</p>
+
+    <h3>1. 인큐베이터 입원비 특약 (저체중아 관련 특약)</h3>
+    <p>쌍둥이는 조산(37주 미만 출산) 확률이 높고, 이로 인해 태어날 때 체중이 2.5kg 미만인 <strong>저체중아</strong>로 태어날 확률이 높습니다. 저체중아는 생후 며칠 또는 몇 주간 <strong>인큐베이터(신생아 집중치료실, NICU)</strong> 입원이 필요한 경우가 많으며, 이때 발생하는 비용이 상당합니다.</p>
+    <ul>
+      <li><strong>저체중아 입원일당:</strong> 2.5kg 미만 저체중아로 태어나 인큐베이터에 입원 시, 1일당 입원비를 보장합니다.</li>
+      <li><strong>신생아 질병 입원일당:</strong> 저체중뿐 아니라 태어난 직후 발생하는 질병으로 인한 입원 시 보장합니다.</li>
+    </ul>
+    <p><strong><span style="color:#c0392b;">가입 시 핵심:</span></strong> 보험사별로 <strong>가입 금액(보장 금액)</strong>이 다릅니다. 쌍둥이는 단태아에 비해 보장 한도가 제한될 수 있으므로, 최대한 높은 한도로 가입하는 것이 유리합니다.</p>
+
+    <h3>2. 선천성 질환 진단비 특약</h3>
+    <p>선천성 질환은 태어날 때부터 가지고 있는 질병으로, 다태아 임신의 경우 발병률이 높습니다. 주요 선천성 질환 특약은 다음과 같습니다:</p>
+    <ul>
+      <li><strong>선천성 이상 진단비:</strong> 혀 유착증, 사경, 다지증 등 출생 후 간단한 수술로 치료 가능한 질병부터 중대한 심장 질환까지 보장합니다.</li>
+      <li><strong>수술비 및 입원비 특약:</strong> 선천성 질환으로 인한 입원 및 수술 시 발생하는 비용을 보장합니다.</li>
+    </ul>
+    <p><strong><span style="color:#c0392b;">Tip:</span></strong> 태아보험의 '태아 특약'은 <strong>출생 전까지만 가입 가능</strong>하므로, 가입 시기를 놓치면 해당 보장을 받을 수 없습니다.</p>
+
+    <h3>3. 산모 특약 (고위험 산모 보장)</h3>
+    <p>쌍둥이 임신은 산모의 건강 또한 위협할 수 있습니다. <strong>산모 특약</strong>은 임신 중 발생하는 합병증(임신중독증, 임신성 당뇨 등)에 대한 진단비나 수술비를 보장합니다. 특히 시험관 시술을 받은 고위험 산모에게는 필수적인 보장입니다.</p>
+    <p><strong><span style="color:#c0392b;">참고:</span></strong> 산모 특약 추가 시 산모의 과거 병력 고지 의무가 강화될 수 있으므로, 반드시 전문가와 상담하여 진행해야 합니다.</p>
+
+    <h3>4. 갱신형 vs 비갱신형 비교 (장기적인 보험료 절감)</h3>
+    <p>태아보험은 <strong>30세 만기</strong>와 <strong>100세 만기</strong>로 나뉘며, 납입 방식은 <strong>갱신형</strong>과 <strong>비갱신형</strong>으로 구분됩니다. 장기적으로 볼 때 <strong>비갱신형</strong>을 선택하는 것이 쌍둥이 태아보험료 절감에 유리합니다.</p>
+    <ul>
+      <li><strong>비갱신형 (추천):</strong> 가입 시점의 보험료가 만기 시까지 고정됩니다. 초기 보험료는 갱신형보다 비싸지만, 총 납입 보험료가 적고, 나이가 들어도 보험료 인상이 없어 장기적으로 유리합니다.</li>
+      <li><strong>갱신형:</strong> 일정 주기(예: 3년, 5년)마다 보험료가 갱신됩니다. 초기 보험료는 저렴하지만, 나이가 들수록 보험료가 오르기 때문에 총 납입 금액이 비싸질 수 있습니다.</li>
+    </ul>
+    <a href="https://www.insure.or.kr/" target="_blank">보험사별 상품 비교 (보험다모아, 외부 링크)</a>
+  </section>
+
+  <section id="cost">
+    <span id="cost-anchor" class="anchor"></span>
+    <h2>시험관 쌍둥이 태아보험 비용 분석: 예상 보험료 및 가성비 팁</h2>
+    <p>쌍둥이 태아보험의 <strong>예상 비용(보험료)</strong>은 단태아 보험보다 높게 책정되는 것이 일반적입니다. 보험료를 결정하는 주요 요인과 함께 <strong>저렴한곳</strong>을 찾는 노하우를 공개합니다. (2026년 기준)</p>
+
+    <h3>1. 보험료 결정 주요 요인</h3>
+    <p>쌍둥이 태아보험료는 다음과 같은 요인에 의해 크게 달라집니다:</p>
+    <ol>
+      <li><strong>태아 수 (쌍둥이/삼둥이):</strong> 다태아는 태아 수에 따라 보험료가 책정됩니다. 쌍둥이는 단태아의 약 2배의 보험료가 발생합니다.</li>
+      <li><strong>산모의 연령 및 건강 상태:</strong> 고령 임신(35세 이상)이거나 산모에게 특정 질환(임신중독증 등) 이력이 있는 경우, 보험료가 할증되거나 가입이 제한될 수 있습니다.</li>
+      <li><strong>가입 시기:</strong> 임신 주수가 높아지면(22주 이후) 일부 특약 가입이 어려워져 보장이 축소될 수 있습니다.</li>
+      <li><strong>보장 기간 및 납입 기간:</strong> 100세 만기 비갱신형(20년 납입)이 가장 보장 범위가 넓으나 초기 보험료가 높습니다.</li>
+    </ol>
+
+    <h3>2. 예상 보험료 비교 (2026년 기준)</h3>
+    <p>다음은 시험관 쌍둥이 태아보험의 <strong>평균적인 예상 금액</strong>입니다. 보장 범위와 특약 구성에 따라 <strong>보험료</strong>는 크게 달라질 수 있습니다.</p>
+    <table style="text-align:center;">
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>단태아 (참고용)</th>
+          <th>시험관 쌍둥이(다태아)</th>
+          <th>비고 (주요 특약 포함)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>예상 월 보험료 (출생 전)</td>
+          <td>3~5만원대</td>
+          <td>6~10만원대</td>
+          <td>출생 후 보험료가 추가됨</td>
+        </tr>
+        <tr>
+          <td>예상 월 보험료 (출생 후, 30세 만기)</td>
+          <td>4~6만원대</td>
+          <td>8~12만원대</td>
+          <td>비갱신형 기준, 태아 수에 따라 달라짐</td>
+        </tr>
+        <tr>
+          <td>주요 고려사항</td>
+          <td>일반 보장</td>
+          <td>저체중아/인큐베이터 특약, 선천성 질환 특약 강화</td>
+          <td>고위험 산모 특약 추가 여부</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3. 가성비 높은 보험 가입 노하우</h3>
+    <p>쌍둥이 태아보험을 <strong>저렴한곳</strong>에서 <strong>가성비</strong> 있게 가입하려면 다음 팁을 활용하세요:</p>
+    <ul>
+      <li><strong>불필요한 특약 제외:</strong> 태아보험에는 수많은 특약이 포함되지만, 발생 확률이 낮은 담보는 제외하고 필수 특약(NICU, 선천성 질환 등) 위주로 구성합니다.</li>
+      <li><strong>비교 사이트 활용:</strong> 여러 보험사(KB, DB, 현대해상, 메리츠 등)의 상품을 한눈에 비교할 수 있는 <strong>비교 사이트</strong>를 이용하면 <strong>보험료 순위</strong>와 보장 내용을 쉽게 파악할 수 있습니다.</li>
+      <li><strong>전문 설계사 상담:</strong> 시험관 쌍둥이 보험은 심사 조건이 복잡하므로, <strong>다태아 전문 설계사</strong>의 도움을 받아 최적의 맞춤 설계안을 받는 것이 중요합니다.</li>
+    </ul>
+  </section>
+
+  <section id="checklist">
+    <span id="checklist-anchor" class="anchor"></span>
+    <h2>현명한 가입 체크리스트: 내돈내산 후기 기반</h2>
+    <p>수많은 <strong>내돈내산 후기</strong>와 전문가의 조언을 종합하여, 시험관 쌍둥이 태아보험 가입 시 반드시 확인해야 할 체크리스트를 만들었습니다.</p>
+
+    <h3>1. 보험사 선택 및 심사 기준 확인</h3>
+    <p>보험사마다 <strong>시험관 시술에 대한 인수 기준</strong>이 다릅니다. 어떤 보험사는 가입이 까다롭거나 특정 특약 제한이 있지만, 어떤 보험사는 비교적 수월하게 가입이 가능합니다. 여러 보험사를 동시에 비교하여 <strong>가입 심사가 수월한 곳</strong>을 선택하는 것이 중요합니다.</p>
+    <ul>
+      <li>가입 심사 통과를 위해 필요한 서류(정밀 초음파, 산모 소견서)를 미리 준비합니다.</li>
+      <li>다태아 전문 설계사에게 상담을 요청하여 여러 회사의 인수 기준을 파악합니다.</li>
+    </ul>
+
+    <h3>2. 핵심 특약 및 보장 금액 점검</h3>
+    <p>쌍둥이 보험의 핵심은 고위험 출산에 대비한 보장입니다. 다음 특약의 <strong>보장 금액(가입 금액)</strong>을 반드시 확인하세요:</p>
+    <ul>
+      <li><strong>저체중아 인큐베이터 입원일당:</strong> 조산으로 인한 입원 시 발생하는 고액 치료비를 보장받을 수 있는지 확인합니다.</li>
+      <li><strong>선천성 질환 수술비/진단비:</strong> 혀 유착증 등 가벼운 질환부터 중증 질환까지 보장하는지 확인합니다.</li>
+      <li><strong>산모 합병증 특약:</strong> 산모의 임신 기간 중 발생 가능한 합병증에 대한 보장을 확인합니다.</li>
+    </ul>
+
+    <h3>3. 비갱신형 만기 설정 (30세 vs 100세)</h3>
+    <p>만기는 30세 만기와 100세 만기가 있습니다. 30세 만기는 성인이 되기 전까지 보장받고, 이후 성인 보험으로 전환합니다. 100세 만기는 평생 보장이 가능하지만 초기 보험료가 높습니다.</p>
+    <ul>
+      <li><strong>30세 만기 추천 이유:</strong> 30세에 경제 활동을 시작하는 시점에 본인의 상황에 맞춰 보험을 재설계할 수 있습니다.</li>
+      <li><strong>100세 만기 추천 이유:</strong> 태아 시기에 가입하지 못하면 성인이 되어 질병 이력으로 인해 가입이 거절될 수 있는 위험을 방지할 수 있습니다.</li>
+    </ul>
+
+    <h3>4. 함께 많이 찾는 키워드: 시험관 쌍둥이 태아보험 후기 및 비교</h3>
+    <p>시험관 쌍둥이 태아보험을 검색할 때 함께 많이 찾는 키워드(연관 검색어)는 '<strong>쌍둥이 태아보험 가입 후기</strong>', '<strong>쌍둥이 태아보험 순위</strong>', '<strong>보험사별 비교</strong>' 등입니다. 다른 사람들의 경험과 전문가의 조언을 종합하여 가장 <strong>가성비 좋은 보험</strong>을 찾는 것이 중요합니다.</p>
+    <p><strong><span style="color:#c0392b;">참고:</span></strong> 가입 전 반드시 금융감독원 <a href="http://www.fss.or.kr/" target="_blank">보험 상품 비교 공시 (외부 링크)</a>를 통해 보장 내용을 확인하는 것이 좋습니다.</p>
+    <a class="btn-cta" href="#contact">맞춤 설계 상담 요청</a>
+  </section>
+
+  <section id="faq">
+    <span id="faq-anchor" class="anchor"></span>
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <dl>
+      <dt>Q1: 시험관 쌍둥이 태아보험 가입 시, 보험료가 일반 임신보다 더 비싼가요?</dt>
+      <dd>A: 네, 그렇습니다. 쌍둥이는 단태아에 비해 조산이나 저체중아 출산 위험이 높아 보험사에서 위험률을 높게 책정합니다. 따라서 일반 태아보험보다 <strong>보험료</strong>가 높게 책정될 수 있습니다.</dd>
+
+      <dt>Q2: 시험관 시술을 했어도 가입이 거절될 수 있나요?</dt>
+      <dd>A: 시험관 시술 자체로 인해 무조건 가입이 거절되지는 않습니다. 하지만 산모의 건강 상태(고혈압, 당뇨 등), 과거 난임 시술 횟수, 태아의 정밀 초음파 결과 등 <strong>심사 조건</strong>에 따라 거절되거나 일부 특약이 제한될 수 있습니다.</dd>
+
+      <dt>Q3: 쌍둥이 중 한 명만 보험에 가입할 수 있나요?</dt>
+      <dd>A: 원칙적으로 다태아 보험은 한 태아가 아닌, <strong>태어나는 모든 태아</strong>가 피보험자가 되어야 합니다. 아이가 둘이라면 2개의 보험을 가입해야 합니다. 보험료도 각각 계산됩니다.</dd>
+
+      <dt>Q4: 태아보험의 '태아 특약'은 언제까지 보장되나요?</dt>
+      <dd>A: 태아 특약은 출생 직후부터 일정 기간(보통 1년) 동안 보장됩니다. 태아보험은 출생 후 <strong>어린이보험</strong>으로 자동 전환되어 100세까지 보장을 이어가게 됩니다.</dd>
+    </dl>
+    <p>더 궁금한 점이 있다면 아래 <strong>1:1 맞춤 상담</strong>을 이용해 보세요.</p>
+  </section>
+
+  <section id="contact">
+    <span id="contact-anchor" class="anchor"></span>
+    <h2>1:1 맞춤 견적 상담 문의</h2>
+    <p>시험관 쌍둥이 태아보험은 복잡하고 까다로운 심사 조건이 있습니다. 전문 설계사와의 1:1 상담을 통해 <strong>내 상황에 맞는 최적의 설계안</strong>을 받아보세요.</p>
+    <form action="/submit" method="POST">
+      <label for="name">이름<span style="color:red;">*</span></label>
+      <input type="text" id="name" name="name" required placeholder="예: 홍길동" />
+
+      <label for="phone">연락처<span style="color:red;">*</span></label>
+      <input type="tel" id="phone" name="phone" required placeholder="010-1234-5678" pattern="[0-9\-]+" />
+
+      <label for="email">이메일 주소</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" />
+
+      <label for="move-type">현재 임신 주수 및 태아 수<span style="color:red;">*</span></label>
+      <div style="display: flex; gap: 10px;">
+        <input type="number" id="weeks" name="weeks" required placeholder="임신 주수 (예: 16)" style="width: 50%;" />
+        <select id="fetal-count" name="fetal_count" required style="width: 50%;">
+          <option value="">태아 수 선택</option>
+          <option value="쌍둥이">쌍둥이 (2명)</option>
+          <option value="삼둥이">삼둥이 (3명)</option>
+        </select>
+      </div>
+
+      <label for="medical-history">산모 병력 및 특이사항 (고지 의무 사항)</label>
+      <textarea id="medical-history" name="medical_history" rows="4" placeholder="예: 임신성 당뇨 이력, 난임 시술 횟수 등"></textarea>
+
+      <label for="move-date">상담 희망 일자</label>
+      <input type="date" id="move-date" name="move_date" style="width: 100%;" />
+
+      <label for="consent"><input type="checkbox" id="consent" name="consent" required /> 개인정보 수집 및 이용 동의 (필수)</label><br />
+
+      <button type="submit" class="btn-cta">맞춤 견적 문의 신청</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 시험관 쌍둥이 태아보험 가이드센터. All rights reserved.</p>
+    <p>본 페이지는 보험 가입을 위한 정보 제공 및 비교를 목적으로 하며, 특정 보험 상품의 판매를 강요하지 않습니다. 보험 계약 체결 전에 상품설명서 및 약관을 반드시 확인하시기 바랍니다.</p>
+    <p><strong>상담 센터:</strong> 1661-1234 | <strong>사업자 등록번호:</strong> 123-45-67890 | <strong>주소:</strong> 서울특별시 강남구 테헤란로 123</p>
+    <p><a href="https://www.khidi.or.kr/" target="_blank">보건복지부 산하 기관 정보 (외부 링크)</a></p>
+    <p><a href="https://www.kostat.go.kr/portal/korea/index.action" target="_blank">통계청 인구동향 조사 (외부 링크)</a></p>
+  </footer>
+
+
+  
